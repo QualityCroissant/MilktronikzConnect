@@ -19,8 +19,8 @@ mzcon.transmit_cb = function() {
 		navigator.serial
 			.requestPort ()
 			.then (
-				(port) => {
-					port.open({baudRate: 9600});
+				async (port) => {
+					await port.open({baudRate: 9600});
 					reader = port.readable.getReader();
 					writer = port.writeable.getWriter();
 
@@ -41,13 +41,13 @@ mzcon.transmit_cb = function() {
 							}
 						} else if(!sentSSID) {
 							mzcon.log("Browser -> Sending SSID.");
-							writer.write(encoder.encode(mzcon.SER_SSID + ssid));
+							await writer.write(encoder.encode(mzcon.SER_SSID + ssid));
 						} else if(!sentPassword) {
 							mzcon.log("Browser -> Sending Password.");
-							writer.write(encoder.encode(mzcon.SER_PASSWORD + password));
+							await writer.write(encoder.encode(mzcon.SER_PASSWORD + password));
 						} else {
 							mzcon.log("Browser -> Sending ready.");
-							writer.write(encoder.encode(ser.READY));
+							await writer.write(encoder.encode(ser.READY));
 						}
 					}
 				}
@@ -55,7 +55,7 @@ mzcon.transmit_cb = function() {
 
 		reader.releaseLock();
 		writer.releaseLock();
-		port.close();
+		await port.close();
 	} catch (error) {
 		mzcon.log("Browser -> Error: " + error);
 	}
