@@ -12,13 +12,7 @@ mzcon.transmit_cb = function() {
 	const password = document.getElementById("password").value;
 
 	navigator.serial
-		.requestPort (
-			{
-				filters: [
-					{mzcon.USB_VENDOR_ID}
-				]
-			}
-		)
+		.requestPort ()
 		.then (
 			(port) => {
 				console.log(port);
