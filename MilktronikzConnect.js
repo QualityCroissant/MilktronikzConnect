@@ -1,6 +1,10 @@
 const mzcon = {logNo: 0};
 mzcon.USB_VENDOR_ID = 0x2341; // For Arduino. 0x2e8a for pico
-
+mzcon.SER_SSID = "S"
+mzcon.SER_PASSWORD = "P";
+mzcon.SER_MESSAGE = "M";
+mzcon.SER_DISCONNECT = "D";
+mzcon.SER_READY "R";
 
 mzcon.log = function(message) {
 	const logTextarea = document.getElementById("log-textarea");
@@ -15,12 +19,46 @@ mzcon.transmit_cb = function() {
 		.requestPort ()
 		.then (
 			(port) => {
-				console.log(port);
+				port.open({baudRate: 9600});
+				reader = port.readable.getReader();
+				writer = port.writeable.getWriter();
+
+				sentSSID = false;
+				sentPassword = false;
+				disconnect = false;
+
+				while(!disconnect && port.readable && port.writeable) {
+					if(read = reader.read().value) {
+						switch(read[0]) {
+							case mzcon.SER_MESSAGE:
+								mzcon.log("Low Milk Detector -> " + read.slice(1));
+								break;
+							case mzcon.SER_DISCONNECT:
+								mzcon.log("Browser -> Received disconnect.");
+								disconnect = true;
+								break;
+						}
+					} else if(!sentSSID) {
+						mzcon.log("Browser -> Sending SSID.");
+						writer.write(encoder.encode(mzcon.SER_SSID + ssid));
+					} else if(!sentPassword) {
+						mzcon.log("Browser -> Sending Password.");
+						writer.write(encoder.encode(mzcon.SER_PASSWORD + password));
+					} else {
+						mzcon.log("Browser -> Sending ready.");
+						writer.write(encoder.encode(ser.READY));
+					}
+				}
 			}
 		)
 		.catch (
 			(e) => {
-				
+				mzcon.log("Browser -> Error: " + e);
 			}
+		)
+		.finally (
+			reader.releaseLock();
+			writer.releaseLock();
+			port.close();
 		);
 };
