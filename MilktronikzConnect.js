@@ -15,50 +15,48 @@ mzcon.transmit_cb = function() {
 	const ssid = document.getElementById("ssid").value;
 	const password = document.getElementById("password").value;
 
-	navigator.serial
-		.requestPort ()
-		.then (
-			(port) => {
-				port.open({baudRate: 9600});
-				reader = port.readable.getReader();
-				writer = port.writeable.getWriter();
+	try {
+		navigator.serial
+			.requestPort ()
+			.then (
+				(port) => {
+					port.open({baudRate: 9600});
+					reader = port.readable.getReader();
+					writer = port.writeable.getWriter();
 
-				sentSSID = false;
-				sentPassword = false;
-				disconnect = false;
+					sentSSID = false;
+					sentPassword = false;
+					disconnect = false;
 
-				while(!disconnect && port.readable && port.writeable) {
-					if(read = reader.read().value) {
-						switch(read[0]) {
-							case mzcon.SER_MESSAGE:
-								mzcon.log("Low Milk Detector -> " + read.slice(1));
-								break;
-							case mzcon.SER_DISCONNECT:
-								mzcon.log("Browser -> Received disconnect.");
-								disconnect = true;
-								break;
+					while(!disconnect && port.readable && port.writeable) {
+						if(read = reader.read().value) {
+							switch(read[0]) {
+								case mzcon.SER_MESSAGE:
+									mzcon.log("Low Milk Detector -> " + read.slice(1));
+									break;
+								case mzcon.SER_DISCONNECT:
+									mzcon.log("Browser -> Received disconnect.");
+									disconnect = true;
+									break;
+							}
+						} else if(!sentSSID) {
+							mzcon.log("Browser -> Sending SSID.");
+							writer.write(encoder.encode(mzcon.SER_SSID + ssid));
+						} else if(!sentPassword) {
+							mzcon.log("Browser -> Sending Password.");
+							writer.write(encoder.encode(mzcon.SER_PASSWORD + password));
+						} else {
+							mzcon.log("Browser -> Sending ready.");
+							writer.write(encoder.encode(ser.READY));
 						}
-					} else if(!sentSSID) {
-						mzcon.log("Browser -> Sending SSID.");
-						writer.write(encoder.encode(mzcon.SER_SSID + ssid));
-					} else if(!sentPassword) {
-						mzcon.log("Browser -> Sending Password.");
-						writer.write(encoder.encode(mzcon.SER_PASSWORD + password));
-					} else {
-						mzcon.log("Browser -> Sending ready.");
-						writer.write(encoder.encode(ser.READY));
 					}
 				}
-			}
-		)
-		.catch (
-			(e) => {
-				mzcon.log("Browser -> Error: " + e);
-			}
-		)
-		.finally (
-			reader.releaseLock();
-			writer.releaseLock();
-			port.close();
-		);
+			)
+	} catch (error) {
+		mzcon.log("Browser -> Error: " + error);
+	} finally {
+		reader.releaseLock();
+		writer.releaseLock();
+		port.close();
+	}
 };
