@@ -52,11 +52,11 @@ mzcon.transmit_cb = function() {
 					}
 				}
 			)
-	} catch (error) {
-		mzcon.log("Browser -> Error: " + error);
-	} finally {
+
 		reader.releaseLock();
 		writer.releaseLock();
 		port.close();
+	} catch (error) {
+		mzcon.log("Browser -> Error: " + error);
 	}
 };
