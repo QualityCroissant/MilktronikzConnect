@@ -1,0 +1,73 @@
+/*CYAN 66CED6
+  DARKEST 5D707F
+  DARK 6D8A96
+  BLUE 8797B2
+  LILAC A7A5C6
+  APRICOT FEE1C7 */
+
+body {
+	display: flex;
+	flex-direction: column;
+	background-color: #5d707f;
+	color: #fee1c7;
+	align-items: stretch;
+	font-family: sans-serif;
+	margin: 0px;
+}
+
+header {
+	display: flex;
+	align-items: center;
+	background-color: #8797b2;
+	font-size: 22px;
+	justify-content: center;
+	padding: 2px;
+}
+
+#logo-image {
+	width: 80px;
+	border-radius: 50%;
+	margin-right: 10px;
+}
+
+table {
+	background-color: #6d8a96;
+}
+
+#transmit-button, .table-input, .body-textarea {
+	all: unset;
+}
+
+.body-textarea {
+	height: 128px;
+	background-color: #8797b2;
+}
+
+.body-p, .body-table, .body-textarea, h2 {
+	margin: 10px;
+}
+
+td {
+	width: 50%;
+}
+
+.table-input {
+	width: 100%;
+	padding-top: 5px;
+	padding-bottom: 5px;
+	background-color: #8797b2;
+}
+
+#transmit-button {
+	width: 100%;
+	padding-top: 5px;
+	padding-bottom: 5px;
+	text-align: center;
+	background-color: #a7a5c6;
+	transition: background-color 0.2s;
+}
+
+#transmit-button:hover {
+	background-color: #66ced6;
+	transition: background-color 0.2s;
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+
+<html>
+	<head>
+		<link rel="stylesheet" href="MilktronikzConnect.css"/>
+	</head>
+
+	<body>
+		<header>
+			<img src="logo.jpeg" id="logo-image">
+			<h1>Milktronikz Connect</h1>
+		</header>
+
+		<p class="body-p">Welcome to Milktronikz Connect! To get started with connecting your Low Milk Detector to the internet, first grab a cable and use it to connect the device to a USB port on this computer. Then, fill out the details below and press "Transmit". The device will then receive these details and attempt to connect to the internet. Once it has attempted to connect, it will send back a message to this computer and a message will be displayed below about the attempt's successfulness. Thank you for choosing Milktronikz!</p>
+
+		<table class="body-table">
+			<tr>
+				<td>WiFi SSID (eg "Guest WiFi"):</td>
+				<td><input class="table-input" id="ssid"/></td>
+			</tr>
+
+			<tr>
+				<td>WiFi Password (eg "password123"):</td>
+				<td><input class="table-input" type="password" id="password"></td>
+			</tr>
+
+			<tr>
+				<td colspan="2"><button onclick="mzcon.transmit_cb()" id="transmit-button">Transmit</button></td>
+			</tr>
+		</table>
+
+		<textarea class="body-textarea" readonly id="log-textarea"></textarea>
+
+		<h2>Attention! If you use Firefox, you must set dom.webserial.enabled to true in about:config.</h2>
+		<p class="body-p">Webserial is only supported in firefox versions 151 and up. In enterprise Firefox, you must additionally set the DefaultSerialGuardSetting policy to 3. To set the dom.webserial.enabled flag, type about:config into your address bar, press enter, and search for it, then change its value to true. Milktronikz Connect uses webserial to communicate with the Low Milk Detector right from your web browser!</p>
+
+		<script src="MilktronikzConnect.js"></script>
+	</body>
+</html>
