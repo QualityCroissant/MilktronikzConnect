@@ -4,7 +4,7 @@ mzcon.SER_SSID = "S"
 mzcon.SER_PASSWORD = "P";
 mzcon.SER_MESSAGE = "M";
 mzcon.SER_DISCONNECT = "D";
-mzcon.SER_READY "R";
+mzcon.SER_READY = "R";
 
 mzcon.log = function(message) {
 	const logTextarea = document.getElementById("log-textarea");
