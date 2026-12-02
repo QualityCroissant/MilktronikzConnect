@@ -12,7 +12,7 @@ mzcon.log = function(message) {
 	logTextarea.innerHTML += "[" + mzcon.logNo++ + "] " + message + "\n";
 };
 
-mzcon.await_confirm = function(reader) {
+async mzcon.await_confirm = function(reader) {
 	mzcon.log("Browser -> Awaiting confirmation.");
 
 	while(true) {
@@ -46,15 +46,15 @@ mzcon.transmit_cb = function() {
 
 					mzcon.log("Browser -> Sending SSID.");
 					await writer.write(mzcon.utf8_encoder.encode(mzcon.SER_SSID + ssid));
-					mzcon.await_confirm(reader);
+					await mzcon.await_confirm(reader);
 
 					mzcon.log("Browser -> Sending Password.");
 					await writer.write(mzcon.utf8_encoder.encode(mzcon.SER_PASSWORD + password));
-					mzcon.await_confirm(reader);
+					await mzcon.await_confirm(reader);
 
 					mzcon.log("Browser -> Sending ready.");
 					await writer.write(mzcon.utf8_encoder.encode(mzcon.READY));
-					mzcon.await_confirm(reader);
+					await mzcon.await_confirm(reader);
 
 					mzcon.log("Done.");
 
