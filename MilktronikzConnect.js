@@ -12,7 +12,7 @@ mzcon.log = function(message) {
 	logTextarea.innerHTML += "[" + mzcon.logNo++ + "] " + message + "\n";
 };
 
-async mzcon.await_confirm = function(reader) {
+mzcon.await_confirm = async function(reader) {
 	mzcon.log("Browser -> Awaiting confirmation.");
 
 	while(true) {
