@@ -54,15 +54,18 @@ mzcon.transmit_cb = function() {
 					writer = port.writable.getWriter();
 
 					mzcon.log("Browser -> Sending SSID.");
-					await writer.write(mzcon.utf8_encoder.encode(mzcon.SER_SSID + ssid + "\n"));
+					for(i = 0; i < 255; i++)
+						await writer.write(mzcon.utf8_encoder.encode(mzcon.SER_SSID + ssid + "\n"));
 					await mzcon.await_confirm(mzcon.SER_SSID, reader);
 
 					mzcon.log("Browser -> Sending Password.");
-					await writer.write(mzcon.utf8_encoder.encode(mzcon.SER_PASSWORD + password + "\n"));
+					for(i = 0; i < 255; i++)
+						await writer.write(mzcon.utf8_encoder.encode(mzcon.SER_PASSWORD + password + "\n"));
 					await mzcon.await_confirm(mzcon.SER_PASSWORD, reader);
 
 					mzcon.log("Browser -> Sending ready.");
-					await writer.write(mzcon.utf8_encoder.encode(mzcon.READY + "\n"));
+					for(i = 0; i < 255; i++)
+						await writer.write(mzcon.utf8_encoder.encode(mzcon.READY + "\n"));
 					await mzcon.await_confirm(mzcon.READY, reader);
 
 					mzcon.log("Done.");
