@@ -26,15 +26,8 @@ mzcon.read_until_newline = async function(reader) {
 mzcon.await_confirm = async function(reader) {
 	mzcon.log("Browser -> Awaiting confirmation.");
 
-	console.log("await_confirm");
-
 	while(true) {
-		console.log("reading");
-
-		// read = mzcon.utf8_decoder.decode((await reader.read()).value);
 		read = await mzcon.read_until_newline(reader);
-
-		console.log(read);
 
 		switch(read[0]) {
 			case mzcon.SER_MESSAGE:
@@ -45,10 +38,6 @@ mzcon.await_confirm = async function(reader) {
 				return;
 		}
 	}
-};
-
-mzcon.wait_to_clear = async function(port) {
-	while(!(await port.getSignals().dataSetReady));
 };
 
 mzcon.transmit_cb = function() {
@@ -64,25 +53,17 @@ mzcon.transmit_cb = function() {
 					reader = port.readable.getReader();
 					writer = port.writable.getWriter();
 
-					await mzcon.wait_to_clear(port);
-
 					mzcon.log("Browser -> Sending SSID.");
 					await writer.write(mzcon.utf8_encoder.encode(mzcon.SER_SSID + ssid));
 					await mzcon.await_confirm(reader);
-
-					await mzcon.wait_to_clear(port);
 
 					mzcon.log("Browser -> Sending Password.");
 					await writer.write(mzcon.utf8_encoder.encode(mzcon.SER_PASSWORD + password));
 					await mzcon.await_confirm(reader);
 
-					await mzcon.wait_to_clear(port);
-
 					mzcon.log("Browser -> Sending ready.");
 					await writer.write(mzcon.utf8_encoder.encode(mzcon.READY));
 					await mzcon.await_confirm(reader);
-
-					mzcon.log("Done.");
 
 					reader.releaseLock();
 					writer.releaseLock();
