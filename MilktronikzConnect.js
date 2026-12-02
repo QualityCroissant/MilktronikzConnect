@@ -1,4 +1,5 @@
 const mzcon = {logNo: 0};
+mzcon.utf8_encoder = new TextEncoder();
 mzcon.USB_VENDOR_ID = 0x2341; // For Arduino. 0x2e8a for pico
 mzcon.SER_SSID = "S"
 mzcon.SER_PASSWORD = "P";
@@ -28,7 +29,7 @@ mzcon.transmit_cb = function() {
 					sentPassword = false;
 					disconnect = false;
 
-					while(!disconnect && port.readable && port.writeable) {
+					while(!disconnect) {
 						if(read = reader.read().value) {
 							switch(read[0]) {
 								case mzcon.SER_MESSAGE:
@@ -41,13 +42,13 @@ mzcon.transmit_cb = function() {
 							}
 						} else if(!sentSSID) {
 							mzcon.log("Browser -> Sending SSID.");
-							await writer.write(encoder.encode(mzcon.SER_SSID + ssid));
+							await writer.write(utf8_encoder.encode(mzcon.SER_SSID + ssid));
 						} else if(!sentPassword) {
 							mzcon.log("Browser -> Sending Password.");
-							await writer.write(encoder.encode(mzcon.SER_PASSWORD + password));
+							await writer.write(utf8_encoder.encode(mzcon.SER_PASSWORD + password));
 						} else {
 							mzcon.log("Browser -> Sending ready.");
-							await writer.write(encoder.encode(ser.READY));
+							await writer.write(utf8_encoder.encode(ser.READY));
 						}
 					}
 
