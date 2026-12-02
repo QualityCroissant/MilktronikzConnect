@@ -31,6 +31,10 @@ mzcon.await_confirm = async function(reader) {
 	}
 }
 
+mzcon.wait_to_clear = async function(port) {
+	while(!(await port.getSignals().clearToSend));
+}
+
 mzcon.transmit_cb = function() {
 	const ssid = document.getElementById("ssid").value;
 	const password = document.getElementById("password").value;
@@ -44,13 +48,19 @@ mzcon.transmit_cb = function() {
 					reader = port.readable.getReader();
 					writer = port.writable.getWriter();
 
+					await mzcon.clear_to_send();
+
 					mzcon.log("Browser -> Sending SSID.");
 					await writer.write(mzcon.utf8_encoder.encode(mzcon.SER_SSID + ssid));
 					await mzcon.await_confirm(reader);
 
+					await mzcon.clear_to_send();
+
 					mzcon.log("Browser -> Sending Password.");
 					await writer.write(mzcon.utf8_encoder.encode(mzcon.SER_PASSWORD + password));
 					await mzcon.await_confirm(reader);
+
+					await mzcon.clear_to_send();
 
 					mzcon.log("Browser -> Sending ready.");
 					await writer.write(mzcon.utf8_encoder.encode(mzcon.READY));
