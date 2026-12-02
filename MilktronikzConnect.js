@@ -50,12 +50,12 @@ mzcon.transmit_cb = function() {
 							await writer.write(encoder.encode(ser.READY));
 						}
 					}
+
+					reader.releaseLock();
+					writer.releaseLock();
+					await port.close();
 				}
 			)
-
-		reader.releaseLock();
-		writer.releaseLock();
-		await port.close();
 	} catch (error) {
 		mzcon.log("Browser -> Error: " + error);
 	}
