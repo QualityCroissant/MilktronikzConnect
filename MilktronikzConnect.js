@@ -42,13 +42,15 @@ mzcon.transmit_cb = function() {
 							}
 						} else if(!sentSSID) {
 							mzcon.log("Browser -> Sending SSID.");
-							await writer.write(utf8_encoder.encode(mzcon.SER_SSID + ssid));
+							await writer.write(mzcon.utf8_encoder.encode(mzcon.SER_SSID + ssid));
+							sentSSID = true;
 						} else if(!sentPassword) {
 							mzcon.log("Browser -> Sending Password.");
-							await writer.write(utf8_encoder.encode(mzcon.SER_PASSWORD + password));
+							await writer.write(mzcon.utf8_encoder.encode(mzcon.SER_PASSWORD + password));
+							sentPassword = true;
 						} else {
 							mzcon.log("Browser -> Sending ready.");
-							await writer.write(utf8_encoder.encode(ser.READY));
+							await writer.write(mzcon.utf8_encoder.encode(ser.READY));
 						}
 					}
 
