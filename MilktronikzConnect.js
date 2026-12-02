@@ -15,11 +15,13 @@ mzcon.log = function(message) {
 mzcon.await_confirm = async function(reader) {
 	mzcon.log("Browser -> Awaiting confirmation.");
 
+	received = "";
+
 	while(true) {
 		read = await reader.read();
 
 		if(read.done) {
-			switch(read.value[0]) {
+			switch(received[0]) {
 				case mzcon.SER_MESSAGE:
 					mzcon.log("Low Milk Detector -> " + read.value.slice(1));
 					break;
@@ -27,6 +29,8 @@ mzcon.await_confirm = async function(reader) {
 					mzcon.log("Browser -> Received confirmation.");
 					return;
 			}
+		} else {
+			received += mzcon.utf8_encoder.decode(read.value);
 		}
 	}
 }
