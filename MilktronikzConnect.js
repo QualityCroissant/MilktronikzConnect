@@ -16,7 +16,7 @@ mzcon.await_confirm = async function(reader) {
 	mzcon.log("Browser -> Awaiting confirmation.");
 
 	while(true) {
-		await read = reader.read();
+		read = await reader.read();
 
 		if(read.done) {
 			switch(read.value[0]) {
