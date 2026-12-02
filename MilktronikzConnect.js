@@ -22,21 +22,18 @@ mzcon.await_confirm = async function(reader) {
 
 	while(true) {
 		console.log("reading");
-		read = await reader.read();
 
-		received += mzcon.utf8_decoder.decode(read.value);
+		read += mzcon.utf8_decoder.decode((await reader.read()).value);
 
-		console.log(received);
+		console.log(read);
 
-		if(read.done) {
-			switch(received[0]) {
-				case mzcon.SER_MESSAGE:
-					mzcon.log("Low Milk Detector -> " + read.value.slice(1));
-					break;
-				case mzcon.SER_CONFIRM:
-					mzcon.log("Browser -> Received confirmation.");
-					return;
-			}
+		switch(read[0]) {
+			case mzcon.SER_MESSAGE:
+				mzcon.log("Low Milk Detector -> " + read.slice(1));
+				break;
+			case mzcon.SER_CONFIRM:
+				mzcon.log("Browser -> Received confirmation.");
+				return;
 		}
 	}
 };
