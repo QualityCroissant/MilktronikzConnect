@@ -36,8 +36,6 @@ mzcon.await_confirm = async function(reader) {
 					mzcon.log("Browser -> Received confirmation.");
 					return;
 			}
-		} else {
-			received += mzcon.utf8_encoder.decode(read.value);
 		}
 	}
 };
