@@ -7,12 +7,12 @@ mzcon.SER_MESSAGE = "M";
 mzcon.SER_READY = "R";
 mzcon.SER_CONFIRM = "C";
 
-function mzcon.log(message) {
+mzcon.log = function(message) {
 	const logTextarea = document.getElementById("log-textarea");
 	logTextarea.innerHTML += "[" + mzcon.logNo++ + "] " + message + "\n";
 };
 
-async function mzcon.await_confirm(reader) {
+async mzcon.await_confirm = function(reader) {
 	mzcon.log("Browser -> Awaiting confirmation.");
 
 	while(true) {
