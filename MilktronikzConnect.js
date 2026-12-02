@@ -22,7 +22,7 @@ mzcon.transmit_cb = function() {
 				async (port) => {
 					await port.open({baudRate: 9600});
 					reader = port.readable.getReader();
-					writer = port.writeable.getWriter();
+					writer = port.writable.getWriter();
 
 					sentSSID = false;
 					sentPassword = false;
