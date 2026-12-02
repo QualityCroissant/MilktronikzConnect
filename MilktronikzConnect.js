@@ -65,6 +65,8 @@ mzcon.transmit_cb = function() {
 					await writer.write(mzcon.utf8_encoder.encode(mzcon.READY));
 					await mzcon.await_confirm(reader);
 
+					mzcon.log("Done.");
+
 					reader.releaseLock();
 					writer.releaseLock();
 					await port.close();
