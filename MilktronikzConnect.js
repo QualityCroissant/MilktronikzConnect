@@ -20,8 +20,12 @@ mzcon.await_confirm = async function(reader) {
 	console.log("await_confirm");
 
 	while(true) {
-		console.log(received);
+		console.log("reading");
 		read = await reader.read();
+
+		received += mzcon.utf8_encoder.decode(read.value);
+
+		console.log(received);
 
 		if(read.done) {
 			switch(received[0]) {
