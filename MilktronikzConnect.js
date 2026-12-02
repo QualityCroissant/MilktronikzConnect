@@ -23,7 +23,7 @@ mzcon.read_until_newline = async function(reader) {
 	return buff.slice(0, newlineIndex);
 }
 
-mzcon.await_confirm = async function(reader) {
+mzcon.await_confirm = async function(confirmation, reader) {
 	mzcon.log("Browser -> Awaiting confirmation.");
 
 	while(true) {
@@ -33,7 +33,7 @@ mzcon.await_confirm = async function(reader) {
 			case mzcon.SER_MESSAGE:
 				mzcon.log("Low Milk Detector -> " + read.slice(1));
 				break;
-			case mzcon.SER_CONFIRM:
+			case confirmation:
 				mzcon.log("Browser -> Received confirmation.");
 				return;
 		}
@@ -55,15 +55,15 @@ mzcon.transmit_cb = function() {
 
 					mzcon.log("Browser -> Sending SSID.");
 					await writer.write(mzcon.utf8_encoder.encode(mzcon.SER_SSID + ssid + "\n"));
-					await mzcon.await_confirm(reader);
+					await mzcon.await_confirm(mzcon.SER_SSID, reader);
 
 					mzcon.log("Browser -> Sending Password.");
 					await writer.write(mzcon.utf8_encoder.encode(mzcon.SER_PASSWORD + password + "\n"));
-					await mzcon.await_confirm(reader);
+					await mzcon.await_confirm(mzcon.SER_PASSWORD, reader);
 
 					mzcon.log("Browser -> Sending ready.");
 					await writer.write(mzcon.utf8_encoder.encode(mzcon.READY + "\n"));
-					await mzcon.await_confirm(reader);
+					await mzcon.await_confirm(mzcon.READY, reader);
 
 					mzcon.log("Done.");
 
