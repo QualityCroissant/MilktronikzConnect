@@ -13,17 +13,26 @@ mzcon.log = function(message) {
 	logTextarea.innerHTML += "[" + mzcon.logNo++ + "] " + message + "\n";
 };
 
+mzcon.read_until_newline = async function(reader) {
+	buff = ""
+
+	while((newlineIndex = buff.indexOf("\n")) == -1) {
+		buff += mzcon.utf8_decoder.decode((await reader.read()).value);
+	}
+
+	return buff.slice(0, newlineIndex);
+}
+
 mzcon.await_confirm = async function(reader) {
 	mzcon.log("Browser -> Awaiting confirmation.");
-
-	received = "";
 
 	console.log("await_confirm");
 
 	while(true) {
 		console.log("reading");
 
-		read += mzcon.utf8_decoder.decode((await reader.read()).value);
+		// read = mzcon.utf8_decoder.decode((await reader.read()).value);
+		read = await mzcon.read_until_newline(reader);
 
 		console.log(read);
 
