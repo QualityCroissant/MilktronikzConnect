@@ -28,6 +28,8 @@ mzcon.transmit_cb = function() {
 					sentSSID = false;
 					sentPassword = false;
 					disconnect = false;
+					receivedSSID = false;
+					receivedPassword = false;
 
 					while(!disconnect) {
 						if(read = reader.read().value) {
@@ -39,16 +41,25 @@ mzcon.transmit_cb = function() {
 									mzcon.log("Browser -> Received disconnect.");
 									disconnect = true;
 									break;
+								case mzcon.SER_SSID:
+									mzcon.log("Browser -> Received confirmation.");
+									receivedSSID = true;
+									break;
+								case mzcon.SER_PASSWORD:
+									mzcon.log("Browser -> Received confirmation.");
+									receivedPassword = true;
 							}
 						} else if(!sentSSID) {
 							mzcon.log("Browser -> Sending SSID.");
 							await writer.write(mzcon.utf8_encoder.encode(mzcon.SER_SSID + ssid));
 							sentSSID = true;
-						} else if(!sentPassword) {
+							mzcon.log("Browser -> Awaiting confirmation.");
+						} else if(!sentPassword && receivedSSID) {
 							mzcon.log("Browser -> Sending Password.");
 							await writer.write(mzcon.utf8_encoder.encode(mzcon.SER_PASSWORD + password));
 							sentPassword = true;
-						} else {
+							mzcon.log("Browser -> Awaiting confirmation.");
+						} else if(receivedPassword) {
 							mzcon.log("Browser -> Sending ready.");
 							await writer.write(mzcon.utf8_encoder.encode(ser.READY));
 						}
