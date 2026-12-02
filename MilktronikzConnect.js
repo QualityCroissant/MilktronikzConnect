@@ -1,5 +1,6 @@
 const mzcon = {logNo: 0};
 mzcon.utf8_encoder = new TextEncoder();
+mzcon.utf8_decoder = new TextDecoder();
 mzcon.USB_VENDOR_ID = 0x2341; // For Arduino. 0x2e8a for pico
 mzcon.SER_SSID = "S"
 mzcon.SER_PASSWORD = "P";
@@ -23,7 +24,7 @@ mzcon.await_confirm = async function(reader) {
 		console.log("reading");
 		read = await reader.read();
 
-		received += mzcon.utf8_encoder.decode(read.value);
+		received += mzcon.utf8_decoder.decode(read.value);
 
 		console.log(received);
 
