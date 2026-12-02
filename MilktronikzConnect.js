@@ -4,13 +4,32 @@ mzcon.USB_VENDOR_ID = 0x2341; // For Arduino. 0x2e8a for pico
 mzcon.SER_SSID = "S"
 mzcon.SER_PASSWORD = "P";
 mzcon.SER_MESSAGE = "M";
-mzcon.SER_DISCONNECT = "D";
 mzcon.SER_READY = "R";
+mzcon.SER_CONFIRM = "C";
 
 mzcon.log = function(message) {
 	const logTextarea = document.getElementById("log-textarea");
 	logTextarea.innerHTML += "[" + mzcon.logNo++ + "] " + message + "\n";
 };
+
+mzcon.await_confirm = function(reader) {
+	mzcon.log("Browser -> Awaiting confirmation.");
+
+	while(true) {
+		await read = reader.read();
+
+		if(read.done) {
+			switch(read.value[0]) {
+				case mzcon.SER_MESSAGE:
+					mzcon.log("Low Milk Detector -> " + read.value.slice(1));
+					break;
+				case mzcon.SER_CONFIRM:
+					mzcon.log("Browser -> Received confirmation.");
+					return;
+			}
+		}
+	}
+}
 
 mzcon.transmit_cb = function() {
 	const ssid = document.getElementById("ssid").value;
@@ -25,45 +44,19 @@ mzcon.transmit_cb = function() {
 					reader = port.readable.getReader();
 					writer = port.writable.getWriter();
 
-					sentSSID = false;
-					sentPassword = false;
-					disconnect = false;
-					receivedSSID = false;
-					receivedPassword = false;
+					mzcon.log("Browser -> Sending SSID.");
+					await writer.write(mzcon.utf8_encoder.encode(mzcon.SER_SSID + ssid));
+					mzcon.await_confirm(reader);
 
-					while(!disconnect) {
-						if(read = reader.read().value) {
-							switch(read[0]) {
-								case mzcon.SER_MESSAGE:
-									mzcon.log("Low Milk Detector -> " + read.slice(1));
-									break;
-								case mzcon.SER_DISCONNECT:
-									mzcon.log("Browser -> Received disconnect.");
-									disconnect = true;
-									break;
-								case mzcon.SER_SSID:
-									mzcon.log("Browser -> Received confirmation.");
-									receivedSSID = true;
-									break;
-								case mzcon.SER_PASSWORD:
-									mzcon.log("Browser -> Received confirmation.");
-									receivedPassword = true;
-							}
-						} else if(!sentSSID) {
-							mzcon.log("Browser -> Sending SSID.");
-							await writer.write(mzcon.utf8_encoder.encode(mzcon.SER_SSID + ssid));
-							sentSSID = true;
-							mzcon.log("Browser -> Awaiting confirmation.");
-						} else if(!sentPassword && receivedSSID) {
-							mzcon.log("Browser -> Sending Password.");
-							await writer.write(mzcon.utf8_encoder.encode(mzcon.SER_PASSWORD + password));
-							sentPassword = true;
-							mzcon.log("Browser -> Awaiting confirmation.");
-						} else if(receivedPassword) {
-							mzcon.log("Browser -> Sending ready.");
-							await writer.write(mzcon.utf8_encoder.encode(ser.READY));
-						}
-					}
+					mzcon.log("Browser -> Sending Password.");
+					await writer.write(mzcon.utf8_encoder.encode(mzcon.SER_PASSWORD + password));
+					mzcon.await_confirm(reader);
+
+					mzcon.log("Browser -> Sending ready.");
+					await writer.write(mzcon.utf8_encoder.encode(mzcon.READY));
+					mzcon.await_confirm(reader);
+
+					mzcon.log("Done.");
 
 					reader.releaseLock();
 					writer.releaseLock();
