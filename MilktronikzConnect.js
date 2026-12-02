@@ -67,22 +67,19 @@ mzcon.transmit_cb = function() {
 					// await mzcon.wait_to_clear(port);
 
 					mzcon.log("Browser -> Sending SSID.");
-					for(i = 0; i < 255; i++)
-						await writer.write(mzcon.utf8_encoder.encode(mzcon.SER_SSID + ssid));
+					await writer.write(mzcon.utf8_encoder.encode(mzcon.SER_SSID + ssid));
 					await mzcon.await_confirm(reader);
 
 					// await mzcon.wait_to_clear(port);
 
 					mzcon.log("Browser -> Sending Password.");
-					for(i = 0; i < 255; i++)
-						await writer.write(mzcon.utf8_encoder.encode(mzcon.SER_PASSWORD + password));
+					await writer.write(mzcon.utf8_encoder.encode(mzcon.SER_PASSWORD + password));
 					await mzcon.await_confirm(reader);
 
 					// await mzcon.wait_to_clear(port);
 
 					mzcon.log("Browser -> Sending ready.");
-					for(i = 0; i < 255; i++)
-						await writer.write(mzcon.utf8_encoder.encode(mzcon.READY));
+					await writer.write(mzcon.utf8_encoder.encode(mzcon.READY));
 					await mzcon.await_confirm(reader);
 
 					mzcon.log("Done.");
