@@ -35,6 +35,18 @@ nav {
 	display: flex;
 	justify-content: space-evenly;
 	align-items: center;
+	padding: 10px;
+}
+
+.nav-a {
+	color: #fee1c7;
+	text-decoration: none;
+	transition: background-color 0.2s;
+}
+
+.nav-a:hover {
+	color: #66ced6;
+	transition: background-color 0.2s;	
 }
 
 table {
