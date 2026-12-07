@@ -30,6 +30,13 @@ header {
 	margin-right: 10px;
 }
 
+nav {
+	background-color: #6d8a96;
+	display: flex;
+	justify-content: space-evenly;
+	align-items: center;
+}
+
 table {
 	background-color: #6d8a96;
 }
